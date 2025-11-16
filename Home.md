@@ -6,6 +6,7 @@
 
 ---
 
+```mermaid
 graph TB
     A([开始写作]) --> B[创建/打开 .md 文件]
     B --> C[编写内容]
@@ -33,6 +34,7 @@ graph TB
     style F fill:#e1f0ff
     style L fill:#ffe1f0
     style M fill:#ffe1f0
+```
 
 ---
 
