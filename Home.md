@@ -6,6 +6,89 @@
 
 ---
 
+## 完整一图流
+```mermaid
+graph TD
+    Start([开始使用 GitForWriter]) --> Step1[第一步: 安装必要软件]
+    
+    Step1 --> Install1[安装 VSCode]
+    Step1 --> Install2[安装 Git]
+    Step1 --> Install3[安装 GitForWriter 插件]
+    
+    Install1 --> Step2
+    Install2 --> Step2
+    Install3 --> Step2
+    
+    Step2[第二步: 注册 GitHub 账号] --> Register1[在 GitHub 注册账号]
+    Register1 --> Config1[配置本地 Git<br/>git config --global user.name<br/>git config --global user.email]
+    
+    Config1 --> Step3[第三步: 配置 AI]
+    
+    Step3 --> AI1[注册 DeepSeek 账号]
+    AI1 --> AI2[充值 5-10 元]
+    AI2 --> AI3[创建 API Key]
+    AI3 --> AI4[在 VSCode 中配置<br/>Provider: OpenAI Compatible<br/>Base URL: https://api.deepseek.com/v1<br/>Model: deepseek-chat]
+    
+    AI4 --> Step4[第四步: 创建写作项目]
+    
+    Step4 --> Repo1[在 GitHub 创建仓库]
+    Repo1 --> Repo2[复制仓库 HTTPS 链接]
+    Repo2 --> Repo3[在 VSCode 中克隆仓库<br/>Git: Clone]
+    Repo3 --> Repo4[初始化 GitForWriter<br/>Start Writing Project]
+    
+    Repo4 --> Step5[第五步: 开始写作]
+    
+    Step5 --> Write1[创建 .md 文件]
+    Write1 --> Write2[编写内容]
+    Write2 --> Write3[保存文件 Ctrl+S]
+    
+    Write3 --> Commit{是否提交?}
+    
+    Commit -->|是| Commit1[打开 Source Control]
+    Commit1 --> Commit2[在 Message 中输入修改说明]
+    Commit2 --> Commit3[点击 Commit 提交到本地]
+    Commit3 --> Push{是否推送到 GitHub?}
+    
+    Push -->|是| Push1[点击 Push 按钮]
+    Push1 --> Push2[上传到 GitHub 仓库]
+    
+    Push -->|否| Continue1[继续写作]
+    Push2 --> Continue1
+    
+    Commit -->|否| Review{需要 AI 审校?}
+    
+    Review -->|是| Review1[确保有未提交的修改]
+    Review1 --> Review2[执行 GitForWriter: AI Review]
+    Review2 --> Review3[查看 Terminal 日志]
+    Review3 --> Review4[等待 AI 生成建议]
+    Review4 --> Review5[查看审查页面]
+    Review5 --> Review6[根据建议修改文字]
+    Review6 --> Write3
+    
+    Review -->|否| Continue1
+    Continue1 --> Write2
+    
+    Continue1 --> End{完成写作?}
+    End -->|否| Write2
+    End -->|是| Final([写作完成!])
+    
+    style Start fill:#e1f5e1
+    style Final fill:#e1f5e1
+    style Step1 fill:#fff4e1
+    style Step2 fill:#fff4e1
+    style Step3 fill:#fff4e1
+    style Step4 fill:#fff4e1
+    style Step5 fill:#fff4e1
+    style Review2 fill:#e1f0ff
+    style Push1 fill:#ffe1f0
+    style Commit3 fill:#ffe1f0
+```
+
+
+---
+
+## 简略一图流
+
 ```mermaid
 graph TB
     A([开始写作]) --> B[创建/打开 .md 文件]
